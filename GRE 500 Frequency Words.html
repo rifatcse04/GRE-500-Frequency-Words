@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRE 500 Words</title>
+<style>
+  :root{
+    --ink:#1d2340; --ink-soft:#4a5170; --bg:#f3f4f9; --card:#fff;
+    --mark:#ffe066; --mark-dark:#b8860b; --good:#19a78e; --bad:#e4572e;
+    --line:#e2e4ee; --accent:#3b4cca;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Avenir Next','Segoe UI',system-ui,sans-serif;min-height:100vh}
+  .serif{font-family:'Iowan Old Style','Palatino Linotype',Georgia,serif}
+  button{font-family:inherit;cursor:pointer}
+  header{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+  .logo{background:none;border:none;color:#fff;display:flex;align-items:center;gap:8px;padding:0}
+  .logo .badge{background:var(--mark);color:var(--ink);font-weight:800;border-radius:8px;padding:4px 8px;font-size:14px}
+  .logo .name{font-size:18px;font-weight:600}
+  #masteredTop{font-size:13px;opacity:.85}
+  #homeBtn{background:var(--mark);color:var(--ink);border:none;border-radius:8px;padding:7px 14px;font-weight:700;font-size:14px;display:none}
+  main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px}
+  .hl{background:linear-gradient(transparent 55%,var(--mark) 55%);padding:0 4px;border-radius:2px}
+  .sub{color:var(--ink-soft);font-size:14px}
+  .barOuter{height:10px;background:var(--bg);border-radius:6px;overflow:hidden;margin-top:14px}
+  .barInner{height:100%;background:linear-gradient(90deg,var(--mark),var(--mark-dark));transition:width .4s}
+  .sectionLabel{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-soft);margin:20px 0 10px 4px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .tile{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 14px 12px;transition:transform .15s,box-shadow .15s}
+  .tile:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(29,35,64,.12)}
+  .tile.cleared{border-color:var(--good)}
+  .tileTop{display:flex;justify-content:space-between;align-items:baseline}
+  .tileLetter{font-size:24px;font-weight:700}
+  .tileScore{font-size:11px;font-weight:700}
+  .tileSub{font-size:12px;color:var(--ink-soft);margin-top:4px}
+  .miniBarOuter{margin-top:8px;height:5px;background:var(--bg);border-radius:4px;overflow:hidden}
+  .miniBarInner{height:100%;background:var(--mark)}
+  .miniBarInner.good{background:var(--good)}
+  .rowBetween{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+  h1,h2{margin:0}
+  .scene{perspective:1200px;height:300px;margin-bottom:14px}
+  .card3d{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.7,.3,1);transform-style:preserve-3d;cursor:pointer}
+  .card3d.flipped{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px;text-align:center}
+  .faceFront{background:var(--card);border:1.5px solid var(--line);box-shadow:0 6px 18px rgba(29,35,64,.08)}
+  .faceBack{background:var(--ink);color:#fff;transform:rotateY(180deg)}
+  .tapHint{font-size:11px;letter-spacing:2px;color:var(--ink-soft);text-transform:uppercase;margin-bottom:14px}
+  .bigWord{font-size:38px;font-weight:700}
+  .knownTag{margin-top:12px;font-size:12px;color:var(--good);font-weight:700}
+  .meaning{font-size:17px;line-height:1.45;margin-bottom:16px}
+  .mnemonic{background:rgba(255,224,102,.15);border:1px solid var(--mark);border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.45;color:var(--mark)}
+  .controls{display:flex;gap:8px;margin-bottom:10px}
+  .navBtn{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;font-size:14px;color:var(--ink)}
+  .navBtn.review{flex:1;border-color:var(--bad);color:var(--bad)}
+  .navBtn.know{flex:1;border-color:var(--good);color:var(--good);font-weight:700}
+  .quizGate{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .primaryBtn{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px 22px;font-weight:700;font-size:15px}
+  .chips{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft)}
+  .chip.known{background:#e2f6f1;color:var(--good)}
+  .chip.current{border-color:var(--accent);font-weight:700}
+  .qProgressOuter{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:18px}
+  .qProgressInner{height:100%;background:var(--accent);transition:width .3s}
+  .qWordPanel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin-bottom:14px}
+  .qLabel{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+  .qWord{font-size:32px;font-weight:700}
+  .opts{display:grid;gap:10px}
+  .opt{text-align:left;background:var(--card);border:1.5px solid var(--line);color:var(--ink);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.4;transition:transform .1s,border-color .15s,background .15s}
+  .opt:active{transform:scale(.98)}
+  .opt.correct{background:#e2f6f1;border-color:var(--good);color:#0d6e5d}
+  .opt.wrong{background:#fdebe4;border-color:var(--bad);color:#a23a1c}
+  .opt.faded{color:var(--ink-soft)}
+  .feedback{background:rgba(255,224,102,.25);border:1px solid var(--mark);border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--mark-dark);margin:14px 0 12px}
+  .nextBtn{width:100%;background:var(--ink);color:#fff;border:none;border-radius:12px;padding:14px;font-weight:700;font-size:15px}
+  .resultPanel{text-align:center;padding:36px 24px}
+  .resultEmoji{font-size:48px}
+  .resultScore{font-size:28px;margin:10px 0 6px}
+  .resultActions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .stats{display:flex;gap:18px;flex-wrap:wrap}
+  .statVal{font-size:28px;font-weight:800}
+  .statLab{font-size:12px;color:var(--ink-soft)}
+  @media (prefers-reduced-motion:reduce){.card3d,.tile,.barInner{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <button class="logo" onclick="goHome()">
+    <span class="badge">GRE</span><span class="name serif">500 Words</span>
+  </button>
+  <div style="display:flex;align-items:center;gap:12px">
+    <span id="masteredTop"></span>
+    <button id="homeBtn" onclick="goHome()">&#8962; Home</button>
+  </div>
+</header>
+<main id="app"></main>
+
+<script>
+/* ================= WORD BANK (500+ high-frequency GRE words) ================= */
+const RAW = {
+  A: [
+    ["abate","to reduce in intensity or amount","a-BATE: the storm 'beats' down, then dies down"],
+    ["aberrant","deviating from the norm","ab-ERR-ant: full of ERRors, off the normal path"],
+    ["abeyance","temporary suspension of activity","a-BEY-ance: plans OBEY a pause"],
+    ["abjure","to renounce or reject solemnly","ab-JURE: a JURor rejecting under oath"],
+    ["abscond","to leave secretly, often to avoid capture","ABScond: he's ABSent — ran off with the cash"],
+    ["abstain","to refrain deliberately from something","ABstain: stay ABsent from the vote"],
+    ["abstemious","sparing in eating and drinking; moderate","abs-TEMP-ious: temperate diet = visible abs"],
+    ["abstruse","difficult to understand; obscure","abstruse = ABStract + conTRUSE(confuse)"],
+    ["accolade","an award or expression of praise","a-COOL-aid: cool aid (award) for the winner"],
+    ["acerbic","sharp or biting in tone; sour","ACID-bic: acid-tongued critic"],
+    ["acquiesce","to comply or accept passively","acquiesce sounds like 'okay, yes' — quiet yes"],
+    ["acumen","keen insight; sharp judgment","ACU-men: ACUte-minded businessmen"],
+    ["adamant","unyielding; firmly fixed in opinion","ADAMANT is hard like a DIAMOND"],
+    ["admonish","to warn or scold gently","AD-MONIsh: a MOM warns 'don't do that!'"],
+    ["adroit","skillful and clever, esp. with hands","à droite (right hand) = dexterous, skilled"],
+    ["adulation","excessive flattery or admiration","ADUL(t)ation: fans ADORE the idol too much"],
+    ["adulterate","to make impure by adding inferior material","ADD-ulterate: ADD bad stuff into pure milk"],
+    ["aesthetic","relating to beauty or good taste","AESTHETIC = ARTistic sense of beauty"],
+    ["aggrandize","to increase power, wealth, or status","ag-GRAND-ize: make yourself look GRAND"],
+    ["alacrity","cheerful eagerness; brisk readiness","a-la-CRICKET: jumps eagerly like a cricket"],
+    ["alleviate","to make pain or trouble less severe","alle-VIATE: deVIATE the pain away — relief"],
+    ["aloof","emotionally distant; reserved","aLOOF: sitting alone on the ROOF, away from all"],
+    ["amalgamate","to combine into a unified whole","amalgam (dental mix) = metals combined"],
+    ["ambiguous","open to more than one interpretation","AMBI = both — points both ways, unclear"],
+    ["ambivalent","having mixed, conflicting feelings","AMBI-valent: both VALues at once — torn"],
+    ["ameliorate","to make better; improve","a-MELIOR-ate: 'melior' = better (like 'meliorism')"],
+    ["amenable","willing to agree or cooperate","AMEN-able: says AMEN — agrees easily"],
+    ["anachronism","something out of its proper time","ana-CHRONO: wrong CHRONOlogy — a knight with an iPhone"],
+    ["analogous","comparable; similar in some way","ANALOGY-ous: like an analogy — similar"],
+    ["anomaly","deviation from the normal; irregularity","a-NOMAL-y: NOT norMAL"],
+    ["antagonize","to provoke hostility","ANTI-agonize: act like an ANTI/enemy"],
+    ["antipathy","strong dislike or aversion","ANTI-pathy: feelings AGAINST someone"],
+    ["apathy","lack of interest or emotion","A(no)-PATHY(feeling): no feeling at all"],
+    ["apocryphal","of doubtful authenticity","apo-CRYPT-al: hidden in a crypt — can't verify"],
+    ["appease","to pacify by giving in to demands","ap-PEASE: bring PEACE by pleasing"],
+    ["approbation","official approval or praise","APPROBation = APPROVAL"],
+    ["arbitrary","based on whim, not reason or system","ARBITRary: an ARBITer deciding randomly"],
+    ["arcane","known only to a few; mysterious","ARC-ane: secrets locked in an ARK"],
+    ["arduous","requiring great effort; difficult","ARD-uous: HARD-uous climb"],
+    ["ascetic","practicing strict self-denial","ascetic ≈ 'a-skip-eat-ic': monk who skips pleasures"],
+    ["assuage","to ease or soothe (pain, grief)","as-SUAGE: massage that soothes the ache"],
+    ["astute","shrewd; perceptive","a-STUTE: A STUdenT who is sharp"],
+    ["audacious","bold; recklessly daring","AUDAcious: dares to do it loud and proud"],
+    ["austere","severely plain; strict","AUSTERE = A STERN, bare room"],
+    ["avarice","extreme greed for wealth","AVA-RICE: hoarding even the rice — greed"],
+  ],
+  B: [
+    ["banal","boring from overuse; commonplace","ba-NAL: so dull it's BANned for being plain"],
+    ["bane","a cause of harm or ruin","BANE rhymes with PAIN — source of misery"],
+    ["beguile","to charm or deceive","be-GUILE: win with GUILE (trickery)"],
+    ["belie","to contradict; give a false impression","be-LIE: appearance tells a LIE about reality"],
+    ["belligerent","hostile; eager to fight","BELLI = war (Latin) — warlike attitude"],
+    ["benevolent","kind; charitable","BENE = good — wishes good for all"],
+    ["benign","gentle; harmless","BE-NICE: a benign tumor is the 'nice' one"],
+    ["bilk","to cheat or defraud","BILK: fake BILLs to cheat customers"],
+    ["blatant","offensively obvious; flagrant","BLAtant: BLAsted loudly — impossible to miss"],
+    ["blithe","carefree; showing casual indifference","BLIthe: BLIssful and light, no worries"],
+    ["bolster","to support or strengthen","BOLSTER pillow supports your back"],
+    ["bombastic","pompous in speech; inflated","BOMB-astic: speech that explodes with hot air"],
+    ["boorish","rude; ill-mannered","BOOR-ish: behaves like a wild BOAR at dinner"],
+    ["bravado","false show of boldness","BRAVe-ADO: much ado about fake bravery"],
+    ["brazen","boldly shameless","BRAZen face of BRASS — can't blush"],
+    ["brevity","shortness of expression; conciseness","BREVity = BRIEF-ity"],
+    ["bristle","to react angrily; stiffen","a cat's fur BRISTLES when angry"],
+    ["bucolic","relating to idyllic rural life","BUcolic: cows say 'BU(moo)' in the countryside"],
+    ["burgeon","to grow or flourish rapidly","BURGEONing BURGER chains — popping up everywhere"],
+    ["burnish","to polish; make shiny","BURNish: rub till it 'burns' bright"],
+    ["buttress","to support or reinforce","a BUTTRESS physically props up a cathedral wall"],
+    ["bemuse","to confuse or bewilder","be-MUSE: lost in thought, puzzled"],
+    ["bowdlerize","to censor by removing offensive parts","Dr. BOWDLER cut 'improper' lines from Shakespeare"],
+    ["byzantine","excessively complicated; devious","Byzantine politics = maze-like intrigue"],
+  ],
+  C: [
+    ["cacophony","harsh, jarring mix of sounds","CACO(bad)-PHONY(sound): bad noise"],
+    ["cajole","to persuade with flattery; coax","ca-JOLE: keep them JOLLY till they say yes"],
+    ["callous","emotionally hardened; insensitive","CALLUS: skin (and heart) grown hard"],
+    ["callow","immature; inexperienced","CALLOW fellow: young and SHALLOW"],
+    ["candid","honest and direct; frank","CANDID camera catches the honest truth"],
+    ["canonical","conforming to established rules; authoritative","CANON: the official accepted list"],
+    ["capitulate","to surrender; give in","CAP-it: throw your CAP down — give up"],
+    ["capricious","impulsive; unpredictable","CAPRIce: a goat (capra) leaps on whim"],
+    ["castigate","to criticize or punish severely","CAST-i-GATE: cast them out the gate with scolding"],
+    ["catalyst","something that triggers change","chemistry CATALYST speeds the reaction"],
+    ["catharsis","emotional release or purification","CATHARsis: a good cry CLEANSES the heart"],
+    ["caustic","biting; corrosive (remark or substance)","CAUSTIC soda burns — so do caustic words"],
+    ["censure","to express strong disapproval","CENSURE ≈ CENSOR: official blame"],
+    ["chastise","to scold or punish severely","CHASTise: CHASe and punish"],
+    ["chicanery","trickery; deception","chi-CANE-ry: tripping you with a hidden cane"],
+    ["churlish","rude; bad-tempered","CHURLish: a surly CHURL (peasant) grumbling"],
+    ["circumlocution","indirect, wordy way of speaking","CIRCUM(around)-LOCUTION(speech): talking in circles"],
+    ["circumscribe","to limit; restrict","CIRCUM-SCRIBE: draw a circle around — confine"],
+    ["circumspect","cautious; careful","CIRCUM-SPECT: look around before acting"],
+    ["clamor","loud noise or demand","CLAMor: crowd CLAIMs loudly"],
+    ["clandestine","secret; covert","CLAN-destine: secret CLAN meeting at night"],
+    ["cloying","sickeningly sweet or sentimental","CLOYing: too much CHOColate makes you sick"],
+    ["coalesce","to merge into one","CO-AL-esce: COme ALl together"],
+    ["cogent","convincing; logically compelling","COGent: a COGwheel argument — every part fits"],
+    ["commensurate","proportional; corresponding in size","com-MEASURE-ate: of equal measure"],
+    ["compendium","a concise but complete summary","COMPENDium: COMPressed encyclopedia"],
+    ["complacent","self-satisfied; smugly unconcerned","com-PLACEnt: too comfortable in your place"],
+    ["complaisant","eager to please; obliging","comPLAISant: aims to PLEASE"],
+    ["conciliatory","intended to make peace","reCONCILE-atory: gesture to reconcile"],
+    ["condone","to overlook or tacitly approve wrongdoing","condone: say 'it's DONE, never mind'"],
+    ["confound","to confuse; mix up","CONfound: CONfuse what you FOUND"],
+    ["connoisseur","expert judge of taste or art","French 'connaître' = to know — one who knows"],
+    ["conspicuous","easily seen; attention-drawing","con-SPIC-uous: in plain SPECtacle"],
+    ["contentious","quarrelsome; controversial","CONTENTious: always CONTESTing everything"],
+    ["contrite","deeply sorry; remorseful","CONTRITE: heart CRushed with regret"],
+    ["conundrum","a difficult puzzle or problem","coNUNdrum: even the NUN can't solve this drum-riddle"],
+    ["convoluted","twisted; overly complex","CONVOLuted: REVOLVing coils — tangled logic"],
+    ["copious","abundant; plentiful","COPI-ous: so many COPIES — plenty"],
+    ["corroborate","to confirm with evidence","co-ROBOR-ate: a second witness ROBustly backs you"],
+    ["cosmopolitan","worldly; at home everywhere","COSMO-politan: citizen of the COSMOS"],
+    ["covet","to desire enviously what others have","COVET your neighbor's COVETed car"],
+    ["craven","cowardly","CRAVEN: CRAVes safety, runs from fights"],
+    ["credulous","too ready to believe; gullible","CRED-ulous: gives CREDit to any claim"],
+    ["cryptic","mysterious; hidden in meaning","CRYPT-ic: meaning buried in a crypt"],
+    ["culpable","deserving blame","CULPable: the CULPrit is culpable"],
+    ["cursory","hasty and superficial","CURSOR-y: a quick scroll-past glance"],
+    ["curtail","to cut short; reduce","CUR-TAIL: cut the dog's TAIL short"],
+    ["cynical","distrustful of human motives","a CYNIC sees a selfish motive in everything"],
+  ],
+  D: [
+    ["daunt","to intimidate; discourage","DAUNTed: 'DON'T even try' feeling"],
+    ["dearth","scarcity; lack","DEARTH: things so DEAR (costly) because rare"],
+    ["debacle","a sudden, complete failure; fiasco","de-BACLE: the whole thing BUCKLEd and collapsed"],
+    ["debunk","to expose as false","de-BUNK: remove the BUNK (nonsense)"],
+    ["decorum","proper behavior; etiquette","DECORum: behave as nicely as the DECOR"],
+    ["deference","respectful submission to another","DEFER-ence: you DEFER to your senior"],
+    ["deleterious","harmful; damaging","DELETE-rious: harmful enough to DELETE health"],
+    ["delineate","to describe or outline precisely","de-LINE-ate: draw the LINES clearly"],
+    ["demur","to object; show reluctance","de-MURmur: murmur an objection"],
+    ["denigrate","to belittle; defame","deni-GRATE: GRATE someone's reputation down"],
+    ["deride","to mock; ridicule","de-RIDE: they 'ride' you with laughter"],
+    ["derivative","unoriginal; copied from others","DERIVed from someone else's work"],
+    ["desiccate","to dry out completely","desiccated coconut = fully DRIED"],
+    ["despondent","hopeless; dejected","de-SPOND: lost the will to reSPOND"],
+    ["despot","a tyrant; absolute ruler","DESPOT: the boss DESPises all opposition"],
+    ["desultory","aimless; lacking plan or purpose","desultory ≈ 'des-SALTORY': hopping randomly topic to topic"],
+    ["diatribe","a bitter verbal attack","DIA-TRIBE: a tirade against a whole tribe"],
+    ["dichotomy","division into two opposed parts","DI(two)-CHOTOMY(cut): cut in two"],
+    ["didactic","intended to teach; preachy","diDACTic: a TACTless teacher lecturing nonstop"],
+    ["diffident","shy; lacking self-confidence","DIFFIdent: finds it DIFFIcult to speak up"],
+    ["dilatory","causing delay; slow","DILAtory = DELAY-tory"],
+    ["dilettante","dabbler with superficial interest","dilettante 'dallies' in art for fun, not depth"],
+    ["diligent","hardworking; careful","a DILIGENT student Does It Long & Insistently"],
+    ["dirge","a funeral song; lament","DIRGE rhymes with 'merge' into grief — sad song"],
+    ["disabuse","to free from a false belief","dis-ABUSE: undo the abuse of a wrong idea"],
+    ["discern","to perceive or distinguish clearly","dis-CERN: like 'concern' — look closely to see"],
+    ["discordant","clashing; not in harmony","dis-CHORD-ant: musical chords clashing"],
+    ["discrepancy","inconsistency; difference","disCREPancy: a CRack (gap) between two accounts"],
+    ["disdain","contempt; scorn","dis-DEIGN: won't even deign to look at you"],
+    ["disinterested","impartial; unbiased (NOT bored)","a judge is DISinterested: no personal stake"],
+    ["disparage","to belittle; speak of negatively","dis-PARAGE: lower someone's PAR (worth)"],
+    ["disparate","fundamentally different; dissimilar","dis-PAIR-ate: things that don't pair up"],
+    ["dissemble","to disguise true feelings; pretend","dis-SEMBLE: make it not reSEMBLE the truth"],
+    ["disseminate","to spread widely","dis-SEMINate: scatter SEEDs (semina) of info"],
+    ["dissonance","lack of harmony; conflict","dis-SONance: SOUNDs that clash"],
+    ["divest","to strip of; sell off assets","di-VEST: take off the VEST — remove holdings"],
+    ["dogmatic","asserting opinions as facts; rigid","DOGmatic: barks his DOGma, won't listen"],
+    ["dormant","inactive; sleeping","DORMant: in the DORM, asleep (dormir)"],
+    ["dubious","doubtful; questionable","DUBious: full of DOUBt"],
+    ["duplicity","deliberate deceit; double-dealing","DUPLIcity: a DUPLIcate face — two-faced"],
+  ],
+  E: [
+    ["ebullient","overflowing with enthusiasm","e-BOIL-ient: bubbling over like boiling water"],
+    ["eclectic","drawn from diverse sources","e-CLECT: colLECTed from everywhere"],
+    ["efficacy","power to produce a desired effect","effiCACY = EFFECTiveness"],
+    ["effrontery","shameless boldness; nerve","ef-FRONT-ery: showing too much FRONT (face)"],
+    ["egregious","outstandingly bad; flagrant","e-GREGious: stands out from the GREGarious flock — badly"],
+    ["elegy","a mournful poem for the dead","ELEGY: an 'eulogy' in verse for the dead"],
+    ["elicit","to draw out (a response)","e-LICIT: pull out what's hidden, legally (licit)"],
+    ["eloquent","fluent and persuasive in speech","ELOQUent: E-LOQU = speaks (loqui) beautifully"],
+    ["elucidate","to make clear; explain","e-LUCID-ate: make it LUCID (clear)"],
+    ["elusive","hard to catch or pin down","eLUSive: it eludes you — slips away"],
+    ["embellish","to decorate; add (often false) details","em-BELL-ish: add BELLs and whistles"],
+    ["eminent","distinguished; prominent","EMINENT scientist stands out like a MOUNTain (eminence)"],
+    ["empirical","based on observation or experiment","EMPIRical: proven by EXPERIment, not theory"],
+    ["emulate","to imitate in order to equal or excel","EMUlate: the EMU copies the ostrich to outrun it"],
+    ["endemic","native to or prevalent in a region","EN-DEMIC: IN the DEMOS (local people)"],
+    ["enervate","to weaken; drain energy","e-NERV-ate: NERVes/energy removed (e- = out)"],
+    ["engender","to cause; give rise to","en-GENDER: GENerate — bring into being"],
+    ["enigmatic","mysterious; puzzling","ENIGMA machine: a coded mystery"],
+    ["ennui","boredom; weary dissatisfaction","French 'annoy-ed' with life — listless boredom"],
+    ["ephemeral","lasting a very short time","ephemeral: a MAYFLY (ephemera) lives one day"],
+    ["equanimity","calmness; mental composure","EQUA-NIMITY: EQUAl-minded under pressure"],
+    ["equivocate","to use ambiguous language to evade","EQUI-VOCATE: give EQUAL VOICE to both sides — dodge"],
+    ["erudite","deeply learned; scholarly","e-RUDE-ite: educated OUT of rudeness/ignorance"],
+    ["eschew","to deliberately avoid","es-CHEW: refuse to even CHEW it"],
+    ["esoteric","understood by only a select few","eSOTERic: SECRET knowledge for insiders"],
+    ["espouse","to adopt or support (a cause)","e-SPOUSE: marry yourself to an idea"],
+    ["ethereal","delicate; heavenly; airy","ETHER-eal: light as ETHER, floating in air"],
+    ["eulogy","speech of high praise (esp. funeral)","EU(good)-LOGY(words): good words about someone"],
+    ["euphemism","mild word for something harsh","EU(good)-PHEME(speech): 'passed away' for 'died'"],
+    ["euphoria","intense happiness; elation","EUPHORIA: feeling EU(good) all over"],
+    ["evanescent","quickly fading; fleeting","e-VANish-escent: VANishes like mist"],
+    ["exacerbate","to make worse","ex-ACERB-ate: add more ACID — worsen the wound"],
+    ["exculpate","to clear from blame","ex-CULP-ate: remove the CULPrit label"],
+    ["exigent","urgent; demanding immediate action","EXIGent: an EXIT emergency — act now"],
+    ["exonerate","to free from blame or duty","ex-ONER-ate: take the ONUS (burden) off"],
+    ["exorbitant","unreasonably high (price)","ex-ORBIT-ant: a price out of orbit"],
+    ["expedient","convenient and practical, if improper","EXPEDIent: speeds things up (expedite) — practical"],
+    ["extol","to praise highly","EX-TOLL: ring the bell (toll) loudly in praise"],
+    ["extraneous","irrelevant; coming from outside","EXTRA-neous: EXTRA stuff that doesn't belong"],
+    ["exuberant","joyfully energetic and abundant","ex-UBER-ant: energy at UBER (super) level"],
+  ],
+  F: [
+    ["facetious","treating serious issues with humor","face-TIOUS: making funny FACEs at serious times"],
+    ["facilitate","to make easier","FACILitate: 'facile' = easy — make it easy"],
+    ["fallacious","based on false reasoning","FALLACY-ous: built on a FALSE idea"],
+    ["fastidious","extremely picky; hard to please","FUSSY-tidious: FUSSY about TIDIness"],
+    ["fathom","to understand deeply; measure depth","sailors FATHOM the sea's depth — grasp deeply"],
+    ["fatuous","silly; foolishly self-satisfied","FAT-uous: a FAT-headed, foolish remark"],
+    ["fawn","to flatter servilely","a FAWN (baby deer) nuzzles for approval"],
+    ["feasible","possible; doable","FEASible: 'faisable' (French) = can be done"],
+    ["fecund","fertile; highly productive","FEcund: FEtus-friendly — fruitful"],
+    ["felicitous","well-chosen; apt; pleasant","FELICITY = happiness — a happily fitting phrase"],
+    ["fervent","intensely passionate","FERVent: FEVERish enthusiasm"],
+    ["fickle","changing loyalty or affection often","FICKLE pickle: flips flavor every day"],
+    ["flagrant","shockingly obvious; outrageous","FLAGrant: waving a FLAG — can't be missed"],
+    ["fledgling","new and inexperienced; young bird","a FLEDGling bird just learning to fly"],
+    ["florid","ornate; flushed red","FLOR-id: covered in FLOWERS — too decorated"],
+    ["flout","to openly disobey (rules)","FLOUT the law: throw it OUT with scorn"],
+    ["foment","to stir up (trouble, rebellion)","FOMENT ferments unrest — bubbles into riot"],
+    ["forestall","to prevent by acting first","FORE-STALL: STALL it beFORE it happens"],
+    ["fortuitous","happening by lucky chance","FORTUne-itous: FORTUNE smiled by accident"],
+    ["fractious","irritable; unruly","FRACTious: ready to FRACTure into fights"],
+    ["frivolous","not serious; trivial","FRIVOLous: all FRILLs, no substance"],
+    ["frugal","thrifty; economical","FRUGAL: eats FRUits only — saves money"],
+    ["furtive","secretive; stealthy","FURtive: a FURry cat sneaking silently"],
+    ["futile","pointless; producing no result","FUTILe: effort that bears no FrUiT"],
+  ],
+  G: [
+    ["gainsay","to deny or contradict","gain-SAY: SAY against — no one can gainsay facts"],
+    ["galvanize","to shock into action","GALVANized by electricity — jolted awake"],
+    ["gambit","a calculated opening move or risk","chess GAMBIT: sacrifice a pawn to win"],
+    ["garner","to gather; collect","GARNER grain into the GRANARY"],
+    ["garrulous","excessively talkative","garrulous GORILLA chattering nonstop"],
+    ["gauche","socially awkward; tactless","GAUCHE = 'left' in French — clumsy, not 'right'"],
+    ["genial","friendly and cheerful","GENIal: a friendly GENIE granting smiles"],
+    ["germane","relevant; pertinent","GERMane: the GERM (core) of the matter"],
+    ["glib","fluent but shallow or insincere","GLIB lips: words slide out too smoothly"],
+    ["goad","to provoke; urge on","a GOAD is the stick that prods cattle"],
+    ["gossamer","delicate; light as cobweb","GOSSAMER: spider-silk floating in autumn air"],
+    ["grandiloquent","pompous in language","GRANDI-LOQUENT: speaks (loqui) too GRANDly"],
+    ["gratuitous","unwarranted; uncalled-for; free","GRATUITous: given FREE (gratis) — and unnecessary"],
+    ["gregarious","sociable; fond of company","greGARIous: loves the GROUP (grex = flock)"],
+    ["grovel","to act in a servile, humiliating way","GROVEL on the GRAVEL at someone's feet"],
+    ["guile","cunning; deceitful cleverness","beGUILE: trick with GUILE"],
+    ["gullible","easily deceived","GULLible: a GULL swallows any bait"],
+  ],
+  H: [
+    ["hackneyed","overused; clichéd","HACKneyed: a phrase HACKED to death"],
+    ["halcyon","peaceful; idyllically happy (esp. past)","HALCYON days: calm seas of the kingfisher myth"],
+    ["hapless","unlucky; unfortunate","HAP-less: without HAPpy chance (hap = luck)"],
+    ["harangue","a long, aggressive lecture","ha-RANG: he RANG in your ears for an hour"],
+    ["harbinger","a sign of things to come","HARBINGER: the bird that BRINGS news of spring"],
+    ["haughty","arrogantly superior","HAUGHTY: nose held HIGH-ty"],
+    ["hedonism","pursuit of pleasure as the chief goal","HEDONism: 'hedone' = pleasure (Greek)"],
+    ["hegemony","dominance of one group over others","heGEMONy: one GEM rules the crown — dominance"],
+    ["heresy","opinion against accepted doctrine","HERESY: 'HER SAYing' against the church"],
+    ["hermetic","airtight; sealed; obscure","HERMETICally sealed jar — nothing gets in"],
+    ["heterogeneous","made of diverse parts","HETERO = different — a mixed bag"],
+    ["histrionic","overly theatrical; dramatic","HISTRIONic: HIStory of DRAMA-queen behavior"],
+    ["homogeneous","uniform; all of the same kind","HOMO = same — homogenized milk is uniform"],
+    ["hubris","excessive pride leading to downfall","HUBRIS: the HUge pride BRuISed Greek heroes"],
+    ["hyperbole","deliberate exaggeration","HYPER-bole: HYPER-inflated claim"],
+  ],
+  I: [
+    ["iconoclast","one who attacks cherished beliefs","ICON-o-CLAST: SMASHES the icons"],
+    ["idiosyncrasy","a peculiar personal habit","IDIOsyncrasy: your own (idio-) quirky sync"],
+    ["ignominious","shameful; humiliating","ig-NO-MINIous: NO good NAME (nomen) left"],
+    ["illusory","deceptive; based on illusion","ILLUSion-ory: a mirage — not real"],
+    ["immutable","unchangeable","im-MUTable: cannot MUTATE"],
+    ["impair","to weaken; damage","im-PAIR: no longer a perfect pair — damaged"],
+    ["impartial","unbiased; fair","im-PARTial: takes no PART/side"],
+    ["impasse","a deadlock; no way forward","im-PASSE: no PASSage — stuck"],
+    ["impecunious","having little or no money","im-PECUNious: no PECUNIA (Latin: money)"],
+    ["imperious","arrogantly commanding","imperious like an EMPEROR — bossy"],
+    ["impertinent","rude; not showing respect","im-PERTINENT: remarks not pertinent — and rude"],
+    ["imperturbable","unshakably calm","im-PERTURB-able: cannot be perturbed"],
+    ["impervious","unable to be penetrated or affected","im-PERVIOUS: nothing PERmeates through (via)"],
+    ["impetuous","acting rashly; impulsive","im-PET-uous: a PET dog dashing without thinking"],
+    ["implacable","impossible to appease","im-PLACable: cannot be PLACATEd"],
+    ["implicit","implied, not stated directly","im-PLICIT: folded IN (implied), not explicit"],
+    ["impudent","boldly disrespectful","im-PUDENT: no PRUDENce or shame"],
+    ["inadvertent","unintentional; accidental","in-ADVERTent: attention not ADVERTed there — oops"],
+    ["inchoate","just begun; not fully formed","in-CHOATE: still IN the CHAOTIC early stage"],
+    ["incisive","sharp; penetrating (mind, remark)","in-CISive: cuts IN like an INCISION"],
+    ["incongruous","out of place; inconsistent","in-CONGRUous: doesn't fit the congruent pattern"],
+    ["indefatigable","tireless","in-de-FATIGUE-able: cannot be FATIGUED"],
+    ["indifferent","lacking interest; mediocre","in-DIFFERENT: it makes no difference to you"],
+    ["indolent","lazy","INDOLEnt: IDLE all day"],
+    ["ineffable","too great to be expressed in words","in-EFF-able: cannot be uttered (effari)"],
+    ["inert","inactive; sluggish","INERT gas: does nothing, reacts with nothing"],
+    ["inexorable","unstoppable; relentless","in-EXORable: no prayer (exorare) can stop it"],
+    ["ingenuous","innocent; naively frank","inGENUous: GENUinely childlike and open"],
+    ["inimical","hostile; harmful","in-IMICal: like an enemy (inimicus)"],
+    ["innocuous","harmless","in-NOC-uous: NO harm (nocere = to harm)"],
+    ["insipid","bland; dull; tasteless","in-SIPID: not worth a SIP — flavorless"],
+    ["insolent","insultingly rude","INSOLEnt: treats you like the SOLE of a shoe"],
+    ["intransigent","refusing to compromise","in-TRANSIGent: no TRANSaction/deal possible"],
+    ["intrepid","fearless; adventurous","in-TREPID: not TREPIDatious — no trembling"],
+    ["inundate","to flood; overwhelm","in-UNDA-te: UNDA = wave — waves pour in"],
+    ["irascible","easily angered","IRAscible: full of IRE (anger)"],
+    ["irresolute","uncertain; wavering","ir-RESOLUTE: lacking a firm RESOLUTION"],
+    ["itinerant","traveling from place to place","ITINERary-ant: always on an itinerary"],
+  ],
+  "J–K": [
+    ["jaded","worn out; dulled by overexposure","JADEd: even JADE bores you now"],
+    ["jargon","specialized technical language","JARgon: terms locked in a professional JAR"],
+    ["jettison","to discard; throw overboard","JETs jettison fuel to land light"],
+    ["jocular","humorous; joking","JOCular: full of JOKes"],
+    ["judicious","showing sound judgment","JUDIcious: wise like a JUDGE"],
+    ["juxtapose","to place side by side for contrast","JUXTA = next to — POSE two things together"],
+    ["keen","sharp; eager; perceptive","a KEEN knife and a KEEN mind both cut deep"],
+    ["kudos","praise; honor","KUDOS! — applause word itself"],
+  ],
+  L: [
+    ["labyrinthine","maze-like; intricate","the LABYRINTH of Minotaur — twisting maze"],
+    ["lachrymose","tearful; mournful","LACHRYmose: lacrima = tear — crying"],
+    ["laconic","using very few words","LACONIC Spartans of Laconia: replied 'IF.'"],
+    ["lament","to mourn; express grief","la-MENT: MENTal cry of sorrow"],
+    ["lampoon","to ridicule with satire","LAMPOON: harPOON someone with humor"],
+    ["languid","slow; lacking energy","LANGUId: too LAZY to even finish the wor…"],
+    ["lassitude","weariness; lack of energy","LASSITUDE: an exhausted LASS's attitude"],
+    ["latent","hidden; present but inactive","LATEnt talent shows up LATE — it was hidden"],
+    ["laud","to praise highly","LAUD = apPLAUD"],
+    ["lethargic","sluggish; drowsy","LETHARGIC: drank from river LETHE — sleepy"],
+    ["levity","lightness; humor (esp. inappropriate)","LEVIty: LEVitate — light, not grave"],
+    ["listless","lacking energy or enthusiasm","LISTless: no to-do LIST, no drive"],
+    ["loquacious","very talkative","LOQU = speak — speaks nonstop"],
+    ["lucid","clear; easily understood","LUCID: LUC = light — crystal clear"],
+    ["ludicrous","absurd; laughable","LUDICrous: so silly it's a LUDO game"],
+    ["lugubrious","exaggeratedly gloomy","lu-GUB-rious: GLOOmy tuba music"],
+    ["luminous","glowing; brilliant","LUMINous: full of LUMENs (light)"],
+    ["lurid","shocking; gruesomely vivid","LURID headlines LURE with gore"],
+  ],
+  M: [
+    ["magnanimous","generous and forgiving","MAGN(great)-ANIMUS(spirit): big-hearted"],
+    ["maladroit","clumsy; inept","MAL(bad)-ADROIT(skillful): badly skilled"],
+    ["malign","to speak harmful untruths about","MALIGN: MAL = bad — badmouth someone"],
+    ["malleable","easily shaped or influenced","MALLEAble: shaped by a MALLET, like gold"],
+    ["maudlin","tearfully sentimental","MAUDLIN: Magdalene painted weeping"],
+    ["maverick","an independent nonconformist","rancher MAVERICK never branded his cattle"],
+    ["mawkish","sickeningly sentimental","MAWKish: so sugary it makes your MAW (mouth) sick"],
+    ["meander","to wander aimlessly","the MEANDER river curves lazily"],
+    ["mellifluous","sweetly flowing (sound)","MELLI(honey)-FLUOUS(flowing): honey-flowing voice"],
+    ["mendacious","lying; dishonest","MENDAcious: needs to MEND his lies"],
+    ["mercenary","motivated only by money","MERCENary: fights for MONEY (merces = pay)"],
+    ["mercurial","quickly changing in mood","MERCURY in a thermometer: up and down fast"],
+    ["meticulous","extremely careful about details","METICulous: measures every METre"],
+    ["mirth","joyful laughter","MIRTH rhymes with 'birth' of laughter"],
+    ["misanthrope","one who hates humanity","MIS(hate)-ANTHROPE(human): people-hater"],
+    ["miser","one who hoards money","MISER lives MISERably to save pennies"],
+    ["mitigate","to make less severe","MITIgate: make the MIGHTY blow milder"],
+    ["modicum","a small amount","MODIcum: a MODest crumb"],
+    ["mollify","to soothe; calm down","MOLLify: make soft like a MOLLusc"],
+    ["morose","gloomy; sullen","moROSE: even a ROSE can't cheer him"],
+    ["mundane","ordinary; dull; worldly","munDANE: DAily plain routine (mundus = world)"],
+    ["munificent","very generous","MUNIficent: MONEY-gifting magnificently"],
+    ["myopic","short-sighted; lacking foresight","MYOPIA: can't see far — literally or in planning"],
+    ["myriad","countless; a great number","MYRIAD: Greek for 10,000 — countless"],
+  ],
+  N: [
+    ["nadir","the lowest point","NADIR is the opposite of zenith — rock bottom"],
+    ["naive","innocently trusting; inexperienced","naive ≈ 'native' newborn view of the world"],
+    ["nebulous","vague; cloudy; unclear","NEBULA: a hazy cloud in space"],
+    ["nefarious","wicked; villainous","NEFARious: NO FAIRness — evil deeds"],
+    ["negligent","careless; neglectful","NEGLIGent: NEGLECTs duty"],
+    ["neophyte","a beginner; novice","NEO(new)-PHYTE(plant): newly planted learner"],
+    ["nonchalant","calmly unconcerned; casual","non-CHALANT: not heated (chaleur) — cool"],
+    ["nostalgia","sentimental longing for the past","NOSTalgia: aching (algos) to go home (nostos)"],
+    ["notorious","famous for something bad","NOTORIOUS: NOTEd — for the wrong reasons"],
+    ["novel","new and original","a NOVEL idea, like a brand-new NOVEL"],
+    ["noxious","harmful; poisonous","NOXious: NOCere = to harm — toxic fumes"],
+    ["nuance","a subtle difference","NUANCE: a NEW shade (nue = cloud tint)"],
+  ],
+  O: [
+    ["obdurate","stubbornly unyielding","ob-DURate: DURable as stone — won't soften"],
+    ["obfuscate","to deliberately confuse or obscure","ob-FUSC-ate: throw FOG over the facts"],
+    ["oblique","indirect; slanted","an OBLIQUE line: not straight — evasive"],
+    ["obscure","unclear; little known","OBSCURE: covered in darkness (obscurus)"],
+    ["obsequious","excessively eager to please; fawning","ob-SEQUI-ous: SEQUence-follows the boss everywhere"],
+    ["obsolete","no longer in use; outdated","OBSOLETE: SO-OLD-ete — replaced by new tech"],
+    ["obstinate","stubborn","OBSTINate: an OBSTacle that won't move"],
+    ["obtuse","slow to understand; blunt","an OBTUSE angle: wide, dull — not sharp"],
+    ["obviate","to make unnecessary; prevent","OBVIate: make the problem OBViously avoidable"],
+    ["occlude","to block; close off","oc-CLUDE: CLOSE (claudere) the passage"],
+    ["officious","intrusively meddlesome","offiCIOUS: acts like an OFFICer without being asked"],
+    ["ominous","threatening; signaling bad things","OMINous: a bad OMEN in the sky"],
+    ["onerous","burdensome; oppressive","ONERous: heavy ONUS on your shoulders"],
+    ["opaque","not transparent; hard to understand","OPAQUE glass: light (and meaning) can't pass"],
+    ["opulent","luxuriously wealthy","OPULent: OPals and ORnate luxury"],
+    ["ornate","elaborately decorated","ORNAte: covered in ORNAments"],
+    ["ostentatious","showy; designed to impress","OSTENTatious: a TENT of gold — showing off"],
+    ["ostracize","to exclude from a group","Greeks voted with OSTRAKA (shells) to banish"],
+  ],
+  P: [
+    ["pacify","to calm; soothe","PACIfy: bring PEACE (pax) — like a pacifier"],
+    ["painstaking","extremely careful and thorough","taking PAINS over every detail"],
+    ["palliate","to ease symptoms without curing","PALLIative care eases pain, not the disease"],
+    ["palpable","so intense it can almost be touched","PALPable: feel the PULSE — touchable tension"],
+    ["paltry","trivially small; worthless","PALTRY: a POULTRY-feed amount"],
+    ["panacea","a cure-all","PAN(all)-ACEA(cure): one pill for everything"],
+    ["paradigm","a model or typical example","PARADIGM: the PAIR of DIMes everyone copies"],
+    ["paradox","a self-contradictory yet true statement","'Less is more' — a PARADOX"],
+    ["paragon","a model of excellence","PARAGON: a PARAGraph of pure GOld"],
+    ["pariah","a social outcast","PARIAH: barred from the PARty — outcast"],
+    ["parochial","narrow-minded; limited in scope","paROCHial: sees only his own PARISH"],
+    ["parsimonious","extremely stingy","PARSImonious: gives only PARSley, no meal"],
+    ["partisan","biased toward one party or cause","PARTisan: loyal to one PARTy only"],
+    ["paucity","scarcity; smallness of number","PAUcity: PAUse — too few to count"],
+    ["pedantic","obsessed with petty rules and details","PEDANTic: the PEDANT corrects every comma"],
+    ["pejorative","expressing disapproval; belittling","peJORative: makes things sound WORSE (pejor)"],
+    ["penchant","a strong liking or tendency","penCHANT: keeps CHANTing about what he loves"],
+    ["perfidious","treacherous; disloyal","per-FIDI-ous: FIDELity broken — betrayal"],
+    ["perfunctory","done carelessly, as routine","per-FUNCTORY: just performing the FUNCTION, no heart"],
+    ["peripheral","on the edge; of minor importance","PERIPHERY: the outer rim, not the core"],
+    ["pernicious","gradually but deeply harmful","perNICious: NICe-looking but deadly poison"],
+    ["perspicacious","keenly perceptive","per-SPIC-acious: sees through (per-spicere) everything"],
+    ["pertinent","relevant; to the point","PERTINENT: PERTains to the matter"],
+    ["pervasive","spreading throughout","per-VAS-ive: flows through every VESSEL"],
+    ["petulant","childishly irritable; sulky","PETulant: a spoiled PET throwing tantrums"],
+    ["philanthropic","charitable; loving humanity","PHIL(love)-ANTHROP(human): humanity-lover"],
+    ["phlegmatic","calm; unemotional","PHLEGMatic: sluggish as thick phlegm — unexcitable"],
+    ["pithy","brief and full of meaning","PITHY: all PITH (core), no peel"],
+    ["placate","to calm someone's anger","PLACate: bring PEACE (placare) with a gift"],
+    ["plausible","seemingly reasonable or believable","apPLAUSE-ible: believable enough to applaud"],
+    ["plethora","an excess; overabundance","PLETHORA: PLENTY + more — overflowing"],
+    ["poignant","emotionally touching; sharp","POIGNant: POINTed straight at the heart"],
+    ["polemical","controversial; argumentative","POLEMic: a verbal POLE-fight — heated debate"],
+    ["pragmatic","practical; results-focused","PRAGMatic: cares about PRACTice, not theory"],
+    ["precarious","dangerously insecure; unstable","preCARious: a CAR balanced on a cliff edge"],
+    ["precipitate","to trigger suddenly; rash","preCIPITate: events fall fast like PRECIPitation"],
+    ["preclude","to prevent; make impossible","pre-CLUDE: CLOSE the door beforehand"],
+    ["predilection","a preference; partiality","pre-DILECTION: pre-SELECTED favorite"],
+    ["presumptuous","overstepping; too bold","preSUMPTuous: aSSUMEs rights he doesn't have"],
+    ["pretentious","trying to appear more important","preTENTious: pitching a grand TENT of pretense"],
+    ["prevaricate","to speak evasively; lie","preVARIcate: VARIes the story — dodges truth"],
+    ["pristine","perfectly clean; unspoiled","PRISTINE: in its PRImitive, untouched state"],
+    ["prodigal","wastefully extravagant","the PRODIGAL son squandered his fortune"],
+    ["prodigious","enormous; extraordinary","PRODIGY-ous: a prodigy's enormous talent"],
+    ["profligate","recklessly wasteful; immoral","PROFLIGate: PROFits FLY away — squandered"],
+    ["proliferate","to multiply rapidly","PROLIFerate: PRO-LIFE — cells reproducing fast"],
+    ["prosaic","dull; unimaginative","PROSAic: flat PROSE, no poetry"],
+    ["proscribe","to forbid; prohibit","PROscribe ≠ prescribe: officially BANNED"],
+    ["puerile","childishly immature","PUERile: 'puer' = boy — boyish silliness"],
+    ["pusillanimous","cowardly; timid","PUSILLanimous: a PUSsycat spirit (animus)"],
+  ],
+  Q: [
+    ["quandary","a state of uncertainty; dilemma","QUANDary: WANDering between options"],
+    ["quell","to suppress; put an end to","QUELL: KILL the rebellion's flame"],
+    ["querulous","habitually complaining; whiny","QUERulous: endless QUERies and complaints"],
+    ["quiescent","quiet; inactive; dormant","QUIEScent: in a QUIET, resting state"],
+    ["quixotic","idealistic but impractical","Don QUIXOTE charging windmills — noble, futile"],
+    ["quotidian","everyday; commonplace","QUOTIDian: your daily QUOTA of routine"],
+  ],
+  R: [
+    ["rancor","long-lasting bitterness; resentment","RANCOR: RANCID feelings that never spoil away"],
+    ["rarefied","esoteric; elevated; thin (air)","RAREfied: air (and ideas) RARE at high altitude"],
+    ["raze","to demolish completely","RAZE: shave to the ground like a RAZOR"],
+    ["rebuke","to criticize sharply","re-BUKE: BOOK thrown at you in reprimand"],
+    ["recalcitrant","stubbornly defiant of authority","re-CALCITRant: kicks back (calcitrare) like a mule"],
+    ["recant","to publicly take back a statement","re-CANT: un-CHANT what you sang before"],
+    ["reclusive","withdrawn from society; solitary","RECLUSe: self-CLOSED away from people"],
+    ["recondite","obscure; profound; little known","RECONDITE: knowledge CONDensed and HIDden deep"],
+    ["redundant","unnecessarily repetitive; superfluous","reDUNDant: saying it again, again, again"],
+    ["refute","to prove false","REFUTE: REject with FACTS"],
+    ["relegate","to demote; assign to a lower position","RELEGATE: sent down a LEAGUE (football)"],
+    ["relinquish","to give up; let go","reLINQUish: unLINK your grip — release"],
+    ["renounce","to formally give up or reject","re-NOUNCE: anNOUNCE you're quitting it"],
+    ["replete","completely filled; well-supplied","rePLETE: comPLETEly full"],
+    ["reprehensible","deserving strong condemnation","repreHENSible: deserves an apprehending HAND"],
+    ["reproach","to blame; express disapproval","re-PROACH: approach someone WITH blame"],
+    ["repudiate","to reject; refuse to accept","rePUDIate: PUSH it away in disgust"],
+    ["rescind","to officially cancel; revoke","re-SCIND: cut (scindere) the contract back"],
+    ["resilient","recovering quickly; springy","reSILIent: a SPRING bounces back"],
+    ["reticent","reserved; reluctant to speak","RETIcent: keeps thoughts behind a RETIcule (net)"],
+    ["reverent","showing deep respect","REVERE-nt: full of REVERence for the revered"],
+    ["rhetoric","persuasive language (often empty)","RHETORIC: the orator's art of persuasion"],
+    ["rudimentary","basic; undeveloped","RUDIMENTary: rough RUDE beginnings"],
+    ["ruminate","to think over deeply","cows RUMINATE: chew (ideas) over and over"],
+  ],
+  S: [
+    ["sagacious","wise; shrewd","SAGAcious: wise as a SAGE"],
+    ["salient","most noticeable; prominent","SALIent: points that LEAP out (salire = jump)"],
+    ["salubrious","promoting health","SALUBRIous: SALUd! — good for health"],
+    ["sanction","to approve; OR a penalty","double agent word: permission AND punishment"],
+    ["sanguine","cheerfully optimistic","SANGUIne: rosy blood (sanguis) = rosy outlook"],
+    ["sardonic","mockingly scornful; cynical","sarDONIC: a DON's bitter smirk"],
+    ["satiate","to fully satisfy (often to excess)","SATIate: SATisfied beyond capacity"],
+    ["scathing","harshly critical","SCATHing: words that SCorch and burn"],
+    ["scrupulous","very careful and principled","SCRUPLES: moral pebbles — checks every one"],
+    ["scrutinize","to examine very closely","SCRUTiny: inspect every SCRew and nut"],
+    ["sedulous","diligent; persevering","SEDulous: stays SEATED at the desk for hours"],
+    ["serendipity","fortunate accidental discovery","Serendip princes kept finding lucky things"],
+    ["shrewd","sharp in practical judgment","SHREWD: sharp as a SHREW's bite"],
+    ["skeptic","one who doubts accepted claims","SKEPTIC: inSPECTs every claim before believing"],
+    ["solicitous","anxiously caring or attentive","soLICITous: keeps soLICITing 'are you okay?'"],
+    ["somber","gloomy; dark; serious","SOMBER: under a dark SOMBRERO shadow"],
+    ["soporific","sleep-inducing; boring","SOPORific: 'sopor' = deep sleep — a lullaby lecture"],
+    ["sordid","filthy; morally degraded","SORDID: a SORDid, DIRty affair"],
+    ["sparse","thinly scattered; scanty","SPARSE: SPREAD too thin, like SPARSE hair"],
+    ["spartan","austere; rigorously simple","SPARTANs lived with bare minimum"],
+    ["specious","seemingly true but actually false","SPECious: a nice SPECtacle hiding a flaw"],
+    ["sporadic","occurring irregularly","SPORADic: SPORES scattered here and there"],
+    ["spurious","fake; not genuine","SPURious: a fake SPUR on a fake cowboy"],
+    ["squander","to waste recklessly","SQUANDER: WANDER your money away"],
+    ["stagnant","not moving or developing","STAGNANT pond: still water grows stale"],
+    ["staid","serious and unadventurous","STAID: STAYED the same — sedate"],
+    ["stoic","enduring hardship without complaint","STOIC philosophers: pain? no expression"],
+    ["stolid","showing little emotion; impassive","STOLID: SOLID as a stone face"],
+    ["strident","loud and harsh; grating","STRIDENT: a SIREN-like shriek"],
+    ["stupefy","to stun; astonish","STUPefy: shocked into a STUPor"],
+    ["stymie","to block; thwart","STYMIE: golf ball blocked — 'it STYMIES ME'"],
+    ["subterfuge","a deceptive trick","SUBTER(under)-FUGE: escape by sneaking under"],
+    ["sublime","awe-inspiringly grand","SUBLIME: beauty beyond the LIMIt"],
+    ["succinct","brief and clearly expressed","sucCINCT: CINCHed tight — no extra words"],
+    ["supercilious","haughtily disdainful","SUPER-CILIum: raised eyebrow of superiority"],
+    ["superfluous","more than needed; excess","SUPER-FLUous: over-FLOWing beyond need"],
+    ["surfeit","an excessive amount","SURFEIT: SO much you must FORFEIT the rest"],
+    ["surreptitious","done secretly; stealthy","SURREPTitious: a SECRET REPTile slithering"],
+    ["sycophant","a servile flatterer","SYCOPHANT: 'SUCK-up' eleFANT trailing the boss"],
+  ],
+  T: [
+    ["taciturn","habitually silent; reserved","TACITurn: keeps everything TACIT (unspoken)"],
+    ["tangential","only slightly relevant; digressing","TANGENT: a line that touches and veers off"],
+    ["tantamount","equivalent in effect","TANTAMOUNT: amounts to the same TANTrum"],
+    ["tedious","tiresomely long and dull","TEDious: TEDdy fell asleep listening"],
+    ["temerity","reckless boldness; audacity","TEMERity: dares to TAMPER with danger"],
+    ["tenacious","holding firmly; persistent","TENACious: TEN claws gripping — won't let go"],
+    ["tenuous","weak; flimsy; thin","TENUous: a THIN thread of an argument"],
+    ["tepid","lukewarm; unenthusiastic","TEPID water: neither hot nor cold — meh"],
+    ["terse","brief and to the point (often curt)","TERSE verse: short, clipped lines"],
+    ["timorous","fearful; timid","TIMORous: trembling with TIMidity"],
+    ["tirade","a long angry speech","TIRADE: a TIRing parade of rage"],
+    ["torpid","sluggish; dormant","TORPID: TORPedoed into numbness — inactive"],
+    ["tortuous","full of twists; complex","TORTUOUS road: twisted like a TORToise trail"],
+    ["tout","to promote or praise loudly","TOUT: shout it OUT to sell"],
+    ["tractable","easily managed or controlled","TRACTable: pulls along like a TRACTor — obedient"],
+    ["tranquil","calm; peaceful","TRANQUIL: a TRANCE-like QUIet lake"],
+    ["transient","lasting only briefly; passing","TRANSIent: in TRANSIT — just passing through"],
+    ["trepidation","fear; anxious trembling","TREPIDation: TREMbling before the exam"],
+    ["trite","overused; stale","TRITE: TRIed a thousand TImes — worn out"],
+    ["truculent","aggressively defiant; fierce","TRUCulent: a TRUCK driver ready to brawl"],
+    ["turgid","swollen; pompously overblown","TURGID prose: swollen with big empty words"],
+    ["tyro","a beginner; novice","TYRO: TYRannosaurus learning to walk — newbie"],
+    ["tangible","real; touchable","TANGible: can be TOUCHED (tangere)"],
+    ["transgress","to violate a rule or boundary","TRANS-GRESS: step (gradi) ACROSS the line"],
+  ],
+  "U–V": [
+    ["ubiquitous","present everywhere","UBIQUE = everywhere — like mobile phones"],
+    ["umbrage","offense; resentment","take UMBRAGE: a shadow (umbra) falls on your mood"],
+    ["unctuous","excessively flattering; oily","UNCTuous: smeared with OINTment — greasy charm"],
+    ["undermine","to weaken gradually or secretly","UNDER-MINE: dig a mine UNDER the wall"],
+    ["unequivocal","absolutely clear; unambiguous","un-EQUIVOCAL: no equal voices — one clear answer"],
+    ["untenable","impossible to defend (position)","un-TENable: cannot be HELD (tenere)"],
+    ["upbraid","to scold severely","UPBRAID: pull someone UP by the BRAID and scold"],
+    ["urbane","polished; sophisticated","URBANe: refined manners of the URBAN elite"],
+    ["usurp","to seize power illegally","USURP: 'U SIR, UP!' — throne snatched"],
+    ["vacillate","to waver between choices","VACILLATE: oscillate like a pendulum"],
+    ["vapid","dull; lacking liveliness","VAPID: all the flavor eVAPorated"],
+    ["vehement","intensely forceful; passionate","VEHEMENT: driven like a roaring VEHicle"],
+    ["venerate","to regard with deep respect","VENERAte: revere the VENERAble elder"],
+    ["veracity","truthfulness","VERAcity: VERY true (verus = true)"],
+    ["verbose","using too many words","VERBose: drowning in VERBs and words"],
+    ["vex","to annoy; irritate","VEX rhymes with 'hex' — a pesky curse"],
+    ["vilify","to slander; speak evil of","VILify: paint someone as a VILlain"],
+    ["vindicate","to clear of blame; justify","VINDICate: evidence WINs DIgnity back"],
+    ["virulent","extremely harmful; bitterly hostile","VIRUlent: potent as a deadly VIRUS"],
+    ["vociferous","loudly insistent","VOCI-FEROUS: a FEROCIOUS VOICE"],
+    ["volatile","unstable; quickly changing","VOLATILE fuel: flies (volare) into flames"],
+    ["voracious","extremely hungry; insatiable","VORAcious: deVOURs everything in sight"],
+  ],
+  "W–Z": [
+    ["wane","to decrease gradually","the moon WANES — shrinks night by night"],
+    ["wary","cautious; on guard","WARY: aWARE of danger"],
+    ["waver","to be indecisive; sway","WAVER: a flag WAVing back and forth"],
+    ["whimsical","playfully fanciful; unpredictable","WHIMsical: acts on every WHIM"],
+    ["winsome","charming in a sweet, innocent way","WINsome: a smile that WINS hearts"],
+    ["wistful","full of yearning; pensively sad","WISTful: WISHing for what's gone"],
+    ["yoke","to join together; a burden","oxen under one YOKE — bound and burdened"],
+    ["zeal","intense enthusiasm","ZEAL: burning fire of a true believer"],
+    ["zealot","a fanatic; extreme partisan","ZEALOT: ZEAL gone overboard — a fanatic"],
+    ["zenith","the highest point","ZENITH: the sun at the very top — peak"],
+  ],
+};
+
+const PARTS = Object.keys(RAW);
+const ALL = PARTS.flatMap(p => RAW[p].map(([w,m,n]) => ({part:p,w,m,n})));
+const TOTAL = ALL.length;
+
+/* ---------- state ---------- */
+let known = {};     // word -> true/false
+let scores = {};    // part -> best %
+let view = {screen:'home'};
+let cardIdx = 0, flipped = false;
+let quiz = null;
+
+/* ---------- persistence (works inside Claude artifacts; falls back to memory) ---------- */
+const SKEY = 'gre500-progress-v1';
+async function loadProgress(){
+  try{
+    if(!window.storage) return;
+    const r = await window.storage.get(SKEY);
+    if(r && r.value){ const p = JSON.parse(r.value); known = p.known||{}; scores = p.scores||{}; }
+  }catch(e){ /* key missing or storage unavailable — start fresh */ }
+}
+let saveTimer = null;
+function persist(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try{ if(window.storage) await window.storage.set(SKEY, JSON.stringify({known,scores})); }
+    catch(e){ console.error('save failed', e); }
+  }, 300);
+}
+
+/* ---------- helpers ---------- */
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function knownCount(){return Object.keys(known).filter(k=>known[k]).length;}
+function buildQuiz(part){
+  const words = RAW[part].map(([w,m,n])=>({w,m,n}));
+  return shuffle(words).slice(0,Math.min(10,words.length)).map(q=>{
+    const distractors = shuffle(ALL.filter(x=>x.w!==q.w)).slice(0,3).map(x=>x.m);
+    return {...q, options: shuffle([q.m,...distractors])};
+  });
+}
+function updateHeader(){
+  document.getElementById('masteredTop').textContent = knownCount()+'/'+TOTAL+' mastered';
+  document.getElementById('homeBtn').style.display = view.screen==='home' ? 'none' : 'inline-block';
+}
+
+/* ---------- navigation ---------- */
+function goHome(){ view={screen:'home'}; render(); }
+function openPart(p){ view={screen:'part',part:p}; cardIdx=0; flipped=false; render(); }
+function startQuiz(){
+  quiz = {qs:buildQuiz(view.part), i:0, picked:null, right:0, finished:false};
+  view={screen:'quiz',part:view.part}; render();
+}
+
+/* ---------- render ---------- */
+function render(){
+  updateHeader();
+  const app = document.getElementById('app');
+  if(view.screen==='home') app.innerHTML = renderHome();
+  else if(view.screen==='part') app.innerHTML = renderPart();
+  else app.innerHTML = renderQuiz();
+  window.scrollTo(0,0);
+}
+
+function renderHome(){
+  const kc = knownCount();
+  const pct = Math.round(kc/TOTAL*100);
+  const passed = PARTS.filter(p=>(scores[p]||0)>=70).length;
+  const tiles = PARTS.map(p=>{
+    const words = RAW[p];
+    const done = words.filter(([w])=>known[w]).length;
+    const best = scores[p];
+    const cleared = (best||0)>=70;
+    const scoreTag = cleared ? '<span class="tileScore" style="color:var(--good)">&#10003; '+best+'%</span>'
+      : (best!=null ? '<span class="tileScore" style="color:var(--bad)">'+best+'%</span>' : '');
+    return '<button class="tile'+(cleared?' cleared':'')+'" onclick="openPart(\''+p.replace(/'/g,"\\'")+'\')">'
+      +'<div class="tileTop"><span class="tileLetter serif">'+p+'</span>'+scoreTag+'</div>'
+      +'<div class="tileSub">'+done+'/'+words.length+' mastered</div>'
+      +'<div class="miniBarOuter"><div class="miniBarInner'+(cleared?' good':'')+'" style="width:'+(done/words.length*100)+'%"></div></div>'
+      +'</button>';
+  }).join('');
+  return '<div class="panel">'
+    +'<h1 class="serif" style="font-size:26px;line-height:1.2">Master <span class="hl">500+ high-frequency</span> GRE words</h1>'
+    +'<p class="sub" style="margin:10px 0 16px">Each part = one letter. Flip the flashcards, lock the mnemonic in, then pass the quiz (70%+) to clear the part.</p>'
+    +'<div class="stats">'
+    +'<div><div class="statVal serif">'+kc+'</div><div class="statLab">Words mastered &middot; '+pct+'% of '+TOTAL+'</div></div>'
+    +'<div><div class="statVal serif">'+passed+'</div><div class="statLab">Quizzes passed &middot; of '+PARTS.length+' parts</div></div>'
+    +'</div>'
+    +'<div class="barOuter"><div class="barInner" style="width:'+pct+'%"></div></div>'
+    +'</div>'
+    +'<div class="sectionLabel">Word bank &middot; A to Z</div>'
+    +'<div class="grid">'+tiles+'</div>';
+}
+
+function renderPart(){
+  const p = view.part, words = RAW[p];
+  const [w,m,n] = words[cardIdx];
+  const isKnown = !!known[w];
+  const masteredHere = words.filter(([x])=>known[x]).length;
+  const best = scores[p];
+  const gateMsg = best!=null
+    ? (best>=70 ? 'Part cleared with <b style="color:var(--good)">'+best+'%</b>. Retake to push higher.'
+                : 'Best score <b style="color:var(--bad)">'+best+'%</b> &mdash; need 70% to clear.')
+    : 'Finish the cards, then test yourself.';
+  const chips = words.map(([x],idx)=>
+    '<button class="chip'+(known[x]?' known':'')+(idx===cardIdx?' current':'')+'" onclick="jumpTo('+idx+')">'+esc(x)+'</button>'
+  ).join('');
+  return '<div class="rowBetween"><h2 class="serif" style="font-size:24px">Part '+p+'</h2>'
+    +'<span class="sub" style="font-size:13px">Card '+(cardIdx+1)+' of '+words.length+' &middot; '+masteredHere+' mastered</span></div>'
+    +'<div class="scene"><div class="card3d'+(flipped?' flipped':'')+'" onclick="flipCard()">'
+    +'<div class="face faceFront"><div class="tapHint">Tap to reveal</div><div class="bigWord serif">'+esc(w)+'</div>'
+    +(isKnown?'<div class="knownTag">&#10003; mastered</div>':'')+'</div>'
+    +'<div class="face faceBack"><div class="serif" style="font-size:22px;font-weight:600;margin-bottom:12px">'+esc(w)+'</div>'
+    +'<div class="meaning">'+esc(m)+'</div>'
+    +'<div class="mnemonic">&#128161; '+esc(n)+'</div></div>'
+    +'</div></div>'
+    +'<div class="controls">'
+    +'<button class="navBtn" onclick="moveCard(-1)">&larr; Prev</button>'
+    +'<button class="navBtn review" onclick="markCard(false)">&#8635; Review again</button>'
+    +'<button class="navBtn know" onclick="markCard(true)">&#10003; I know it</button>'
+    +'<button class="navBtn" onclick="moveCard(1)">Next &rarr;</button>'
+    +'</div>'
+    +'<div class="quizGate"><div class="sub" style="font-size:13.5px">'+gateMsg+'</div>'
+    +'<button class="primaryBtn" onclick="startQuiz()">Take Part '+p+' quiz &rarr;</button></div>'
+    +'<div class="chips">'+chips+'</div>';
+}
+
+function flipCard(){ flipped=!flipped; render(); }
+function moveCard(d){
+  const len = RAW[view.part].length;
+  flipped=false; cardIdx=(cardIdx+d+len)%len; render();
+}
+function jumpTo(idx){ cardIdx=idx; flipped=false; render(); }
+function markCard(val){
+  const w = RAW[view.part][cardIdx][0];
+  known[w]=val; persist();
+  setTimeout(()=>moveCard(1),180);
+}
+
+function renderQuiz(){
+  const p = view.part;
+  if(quiz.finished){
+    const pct = Math.round(quiz.right/quiz.qs.length*100);
+    const pass = pct>=70;
+    return '<div class="panel resultPanel">'
+      +'<div class="resultEmoji">'+(pass?'&#127942;':'&#128214;')+'</div>'
+      +'<h2 class="serif resultScore">'+pct+'% &mdash; '+quiz.right+'/'+quiz.qs.length+' correct</h2>'
+      +'<p class="sub" style="margin-bottom:22px">'+(pass
+        ? 'Part '+p+' cleared! On to the next letter.'
+        : 'Almost there &mdash; review the Part '+p+' flashcards and try again (70% to clear).')+'</p>'
+      +'<div class="resultActions">'
+      +'<button class="navBtn" style="font-weight:700" onclick="retakeQuiz()">&#8635; Retake quiz</button>'
+      +'<button class="primaryBtn" onclick="openPart(\''+p.replace(/'/g,"\\'")+'\')">Back to Part '+p+' cards</button>'
+      +'</div></div>';
+  }
+  const q = quiz.qs[quiz.i];
+  const opts = q.options.map((opt,oi)=>{
+    let cls='opt';
+    if(quiz.picked!=null){
+      if(opt===q.m) cls+=' correct';
+      else if(opt===quiz.picked) cls+=' wrong';
+      else cls+=' faded';
+    }
+    return '<button class="'+cls+'" '+(quiz.picked!=null?'disabled':'')+' onclick="chooseOpt('+oi+')">'
+      +esc(opt)+(quiz.picked!=null&&opt===q.m?' &nbsp;&#10003;':'')+'</button>';
+  }).join('');
+  const after = quiz.picked!=null
+    ? '<div class="feedback">&#128161; <b>'+esc(q.w)+'</b>: '+esc(q.n)+'</div>'
+      +'<button class="nextBtn" onclick="nextQ()">'+(quiz.i+1>=quiz.qs.length?'See results &rarr;':'Next question &rarr;')+'</button>'
+    : '';
+  return '<div class="rowBetween"><h2 class="serif" style="font-size:22px">Part '+p+' quiz</h2>'
+    +'<span class="sub" style="font-size:13px">Q'+(quiz.i+1)+'/'+quiz.qs.length+' &middot; score '+quiz.right+'</span></div>'
+    +'<div class="qProgressOuter"><div class="qProgressInner" style="width:'+(quiz.i/quiz.qs.length*100)+'%"></div></div>'
+    +'<div class="qWordPanel"><div class="qLabel">What does this mean?</div>'
+    +'<div class="qWord serif">'+esc(q.w)+'</div></div>'
+    +'<div class="opts">'+opts+'</div>'+after;
+}
+
+function chooseOpt(oi){
+  if(quiz.picked!=null) return;
+  const q = quiz.qs[quiz.i];
+  quiz.picked = q.options[oi];
+  if(quiz.picked===q.m) quiz.right++;
+  render();
+}
+function nextQ(){
+  if(quiz.i+1>=quiz.qs.length){
+    quiz.finished=true;
+    const pct = Math.round(quiz.right/quiz.qs.length*100);
+    scores[view.part] = Math.max(scores[view.part]||0, pct);
+    persist();
+  } else { quiz.i++; quiz.picked=null; }
+  render();
+}
+function retakeQuiz(){
+  quiz = {qs:buildQuiz(view.part), i:0, picked:null, right:0, finished:false};
+  render();
+}
+
+/* ---------- boot ---------- */
+loadProgress().then(render);
+</script>
+</body>
+</html>
